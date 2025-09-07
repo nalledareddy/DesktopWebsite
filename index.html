@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Charan Reddy — Professional Portfolio</title>
+  <meta name="description" content="Charan Reddy — Software Engineer | Java, Spring Boot, SQL, Portfolio & Projects." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Merriweather:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    :root{
+      /* Light Mode (Default) */
+      --primary: #8b6c5c;
+      --primary-dark: #6a5547;
+      --muted: #6e6e6e;
+      --bg-plain: #f4f1ee;
+      --card: rgba(255,255,255,0.95);
+      --glass: rgba(255,255,255,0.72);
+      --text-main: #222;
+      --shadow-1-color: rgba(0,0,0,0.08);
+      --shadow-2-color: rgba(0,0,0,0.12);
+      --border-color: #e6e6e6;
+      --chip-bg: #faf9f8;
+    }
+
+    /* NEW: Dark Mode Theme */
+    body.dark-mode {
+      --primary: #a08476;
+      --primary-dark: #b99d8d;
+      --muted: #9e9e9e;
+      --bg-plain: #1a1a1a;
+      --card: rgba(34,34,34,0.95);
+      --glass: rgba(34,34,34,0.72);
+      --text-main: #f0f0f0;
+      --shadow-1-color: rgba(0,0,0,0.2);
+      --shadow-2-color: rgba(0,0,0,0.3);
+      --border-color: #444;
+      --chip-bg: #2a2a2a;
+    }
+    
+    :root {
+      --shadow-1: 0 6px 20px var(--shadow-1-color);
+      --shadow-2: 0 12px 30px var(--shadow-2-color);
+      --radius: 14px;
+      --maxwidth: 1200px;
+      --ease: cubic-bezier(.2,.9,.3,1);
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    html { scroll-padding-top: 70px; }
+    body{
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color: var(--text-main);
+      line-height:1.5;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      background-color: var(--bg-plain);
+      overflow-x: hidden;
+      transition: background-color 0.4s ease, color 0.4s ease;
+    }
+
+    /* BACKGROUND VISUAL */
+    :root{ --bg-image: url('https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=2000&q=80'); }
+    .bg-visual{
+      position:fixed; inset:0; z-index:-999;
+      background-image: linear-gradient(180deg, rgba(12,12,12,0.15), rgba(255,255,255,0.02)), var(--bg-image);
+      background-size: cover; background-position: center;
+      filter: saturate(0.98) contrast(0.98);
+      transform: scale(1.02);
+      will-change: transform;
+      transition: filter 0.4s ease;
+    }
+    .dark-mode .bg-visual { filter: saturate(0.8) contrast(0.98) brightness(0.7); }
+    .bg-visual::after{
+      content:''; position:absolute; inset:0;
+      background-image: repeating-linear-gradient(-45deg, rgba(139,108,92,0.04) 0px, rgba(139,108,92,0.04) 2px, transparent 2px, transparent 32px);
+      animation: stripeFlow 28s linear infinite; mix-blend-mode: overlay; opacity:0.85;
+    }
+    @keyframes stripeFlow{ from{background-position:0 0} to{background-position:200% 200%} }
+    .bg-visual::before{ content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.06)); animation: slowPulse 12s ease-in-out infinite; mix-blend-mode: soft-light; opacity:0.9; }
+    @keyframes slowPulse{ 0%{opacity:0.9} 50%{opacity:0.95} 100%{opacity:0.9} }
+
+    .container{ max-width: var(--maxwidth); margin: 0 auto; padding: 28px; }
+
+    /* HEADER / NAVBAR */
+    header {
+      position: fixed; top: 0; left: 0; width: 100%; height: 60px; padding: 0 20px;
+      z-index: 1000; background: var(--card); backdrop-filter: blur(6px);
+      box-shadow: 0 2px 5px var(--shadow-1-color);
+      transition: top 0.18s ease, background-color 0.4s ease;
+    }
+    .header-inner{
+      display:flex; gap: 16px; align-items:center; justify-content:space-between; max-width:var(--maxwidth);
+      margin:0 auto; height:60px;
+    }
+    .brand{ display:flex; gap:12px; align-items:center; flex:0 0 auto; }
+    .brand .meta .name{ font-weight:800; color:var(--primary-dark); font-size:1.02rem; transition: color 0.4s ease; }
+    .brand .meta .role{ font-size:0.78rem; color:var(--muted); transition: color 0.4s ease; }
+
+    header nav { display:flex; gap: 12px; align-items:center; justify-content:center; flex:1 1 auto; overflow:hidden; }
+    .main-nav { display:flex; gap: 8px; align-items:center; white-space:nowrap; }
+    header nav a { text-decoration:none; color:var(--text-main); font-weight:600; font-size:14px; padding:8px 8px; border-radius:8px; transition:all .22s var(--ease); }
+    header nav a:hover { background: var(--primary); color:#fff; transform:translateY(-2px); box-shadow:0 8px 24px rgba(139,108,92,0.12); }
+    .cta-group{ display:flex; gap:8px; align-items:center; flex:0 0 auto; }
+    
+    /* NEW: Theme Toggle Button */
+    #theme-toggle { background:none; border:none; cursor:pointer; font-size:1.2rem; color:var(--muted); padding: 4px; border-radius: 50%; line-height: 1; transition: color 0.3s ease; }
+    #theme-toggle:hover { color: var(--primary); }
+
+    .hire-popup {
+      display: none; position: absolute; background: var(--bg-plain); border: 1px solid var(--border-color);
+      border-radius: 10px; padding: 15px; box-shadow: var(--shadow-2); z-index: 1000;
+      min-width: 220px; transition: all 0.4s ease;
+    }
+    .popup-content { display: flex; flex-direction: column; gap: 10px; }
+    .option-btn {
+      padding: 10px; border: none; border-radius: 6px; background-color: var(--primary);
+      color: #fff; font-size: 14px; cursor: pointer; transition: background-color 0.3s;
+    }
+    .option-btn:hover { background-color: var(--primary-dark); }
+
+    /* Buttons */
+    .btn{ text-decoration: none; padding:10px 14px; border-radius:10px; border:none; background:var(--primary); color:#fff; font-weight:800; cursor:pointer; box-shadow:0 8px 24px rgba(139,108,92,0.14); transition: all .18s var(--ease); }
+    .btn:hover{ transform: translateY(-3px); box-shadow:0 16px 36px rgba(139,108,92,0.18); }
+    .btn.ghost{ background: transparent; color: var(--primary); border: 1.5px solid var(--primary); box-shadow:none; font-weight:700; }
+
+    main{ padding-top: 100px; max-width: var(--maxwidth); margin: 0 auto; }
+
+    /* HERO */
+    .hero{ display:grid; grid-template-columns:1fr 360px; gap:28px; align-items:center; margin-top:16px; padding:36px; background:var(--card); border-radius:16px; box-shadow:var(--shadow-2); }
+    .hero-left .eyebrow{ color:var(--muted); font-weight:700; margin-bottom:8px; }
+    .hero-left .title{ font-family:'Merriweather',serif; font-size:2.4rem; line-height:1.02; font-weight:900; color:var(--primary-dark); margin-bottom:8px; }
+    .hero-left .subtitle{ color:var(--primary); font-weight:700; margin-bottom:14px; }
+    .lead{ color:var(--text-main); font-size:1.02rem; max-width:900px; line-height:1.6; margin-bottom:18px; }
+    .hero-actions{ display:flex; gap:12px; flex-wrap:wrap; align-items:center }
+
+    /* Profile card */
+    .profile-card{ background: var(--card); border-radius:14px; padding:18px; text-align:center; box-shadow:var(--shadow-1); }
+    .profile-card .pic{ width:140px; height:140px; border-radius:50%; object-fit:cover; margin:8px auto 12px; box-shadow:0 10px 30px var(--shadow-1-color); cursor:pointer; }
+    .profile-card h3{ margin:0; font-size:1.18rem; color:var(--primary-dark); font-weight:900; }
+    .profile-card p{ margin:6px 0; color:var(--muted); font-weight:700; }
+
+    /* SECTION */
+    .section{ margin-top:24px; padding:28px; background: var(--card); border-radius:12px; box-shadow:var(--shadow-1); transition: background-color 0.4s ease, box-shadow 0.4s ease; }
+    .section .head{ display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:18px; }
+    .section .head h2{ font-family:'Merriweather',serif; color:var(--primary); font-weight:900; font-size:1.4rem; transition: color 0.4s ease; }
+    .section .sub{ color:var(--muted); font-weight:700; transition: color 0.4s ease; }
+
+    .grid-2{ display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    .grid-3{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+
+    @media (max-width:980px){ .hero{ grid-template-columns:1fr; } .grid-3{ grid-template-columns:repeat(2,1fr) } .grid-2{ grid-template-columns:1fr } }
+
+    /* SKILLS */
+    .skill{ padding:14px; border-radius:12px; background:var(--bg-plain); box-shadow:0 8px 26px var(--shadow-1-color); margin-bottom:12px; transition: all 0.4s ease; }
+    .skill .label{ display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; font-weight:800; color:var(--primary-dark); }
+    .bar-outer{ background:var(--border-color); padding:6px; border-radius:999px; }
+    .bar-inner{ height:12px; border-radius:999px; width:0%; background:linear-gradient(90deg,var(--primary),var(--primary-dark)); transition:width 1.1s var(--ease); }
+
+    .soft-list{ display:flex; gap:10px; flex-wrap:wrap; margin-top:8px; }
+    .chip{ background:var(--chip-bg); padding:6px 10px; border-radius:999px; font-weight:800; color:var(--primary-dark); box-shadow:0 6px 18px var(--shadow-1-color); transition: all 0.4s ease; }
+
+    /* UPDATED: TECHNICAL SKILLS BUBBLES */
+    .skills-bubbles{ display:flex; flex-wrap:wrap; gap:12px; position:relative; margin-top:10px; }
+    .bubble{
+      position:relative;
+      background: var(--chip-bg);
+      color:var(--text-main);
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size:0.9em;
+      font-weight: 700;
+      cursor:pointer;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 4px 12px var(--shadow-1-color);
+      transition: all 0.2s ease-in-out;
+    }
+    .bubble:hover{
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px var(--shadow-2-color);
+      color: var(--primary-dark);
+      border-color: var(--primary);
+    }
+    
+    /* UPDATED: Certifications spacing */
+    .certifications-list li {
+      margin-bottom: 20px; /* Increased space */
+    }
+
+
+    /* PROJECTS */
+    .filter-bar{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
+    .filter-bar .filter-btn{ padding:8px 12px; border-radius:9px; background:var(--card); border:1px solid var(--border-color); font-weight:800; color:var(--text-main); cursor:pointer; }
+    .filter-bar .filter-btn.active{ border-color:var(--primary); box-shadow:0 8px 24px rgba(139,108,92,0.08); }
+    .projects-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px; }
+    .project-card{ background:var(--card); border-radius:10px; padding:14px; box-shadow:var(--shadow-1); transition: transform .22s var(--ease), box-shadow .22s var(--ease); }
+    .project-card:hover{ transform:translateY(-6px); box-shadow:var(--shadow-2); }
+    .project-card h3{ color:var(--primary-dark); margin-bottom:8px; }
+    .project-card p{ color:var(--muted); margin-bottom:12px; }
+    .project-thumb{ width:100%; height:150px; border-radius:8px; object-fit:cover; margin-bottom:10px; }
+
+    /* activity placeholder */
+    .activity-thumb{ width:100%; height:150px; border-radius:8px; display:flex; align-items:center; justify-content:center; background:var(--chip-bg); color:var(--muted); font-weight:700; margin-bottom:10px; transition: all 0.4s ease; }
+
+    /* Education card styles */
+    .education-card {
+      background: var(--card);
+      border-radius: 10px;
+      padding: 18px;
+      box-shadow: var(--shadow-1);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .education-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-2);
+    }
+    .education-card h3 {
+      font-size: 1.1rem;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+    .education-card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* modal (projects) */
+    .modal-backdrop{ position:fixed; inset:0; display:none; align-items:center; justify-content:center; background: rgba(10,10,10,0.6); backdrop-filter: blur(5px); z-index:9999; padding:20px; }
+    .modal{ width:100%; max-width:980px; background:var(--card); border-radius:12px; padding:20px; box-shadow:0 40px 120px rgba(0,0,0,0.22); }
+    .close-btn{ background:transparent; border:none; font-size:18px; font-weight:900; color:var(--muted); cursor:pointer; }
+
+    /* NEW: activity modal */
+    .activity-modal-backdrop {
+      position: fixed; inset: 0; display: none; align-items: center; justify-content: center;
+      background: rgba(0,0,0,0.7); backdrop-filter: blur(8px);
+      z-index: 10001; padding: 20px;
+    }
+    .activity-modal-content {
+      width: 100%; max-width: 90vw; max-height: 90vh;
+      background: var(--card); border-radius: 16px;
+      padding: 24px; box-shadow: 0 40px 120px rgba(0,0,0,0.3);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+      overflow-y: auto;
+    }
+    .activity-modal-close { position: absolute; top: 15px; right: 20px; background: none; border: none; font-size: 28px; color: var(--text-main); cursor: pointer; }
+    .activity-gallery-placeholder {
+      background: var(--bg-plain); border-radius: 12px; min-height: 400px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; color: var(--muted); border: 2px dashed var(--border-color);
+    }
+    .activity-gallery-placeholder i { font-size: 3.5rem; margin-bottom: 1rem; }
+    .activity-details h3 { font-family:'Merriweather',serif; color:var(--primary-dark); font-size:1.8rem; margin-bottom: 12px; }
+    .activity-details p { color: var(--text-main); line-height: 1.6; }
+    @media(max-width: 980px){ .activity-modal-content { grid-template-columns: 1fr; } }
+
+
+    /* availability */
+    .availability{ display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin-top:12px; }
+    .slot-card{ background:var(--card); padding:14px; border-radius:10px; box-shadow:var(--shadow-1); min-width:170px; text-align:center; }
+    .slot-card .day{ font-weight:800; color:var(--primary-dark); margin-bottom:8px; }
+    .slot-card .hours{ color:var(--muted); font-weight:700; }
+
+    .day-active{ border:2px solid var(--primary); box-shadow:0 8px 20px rgba(139,108,92,0.06); }
+
+    /* contact */
+    .contact-grid{ display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    .contact-card{ background:var(--card); padding:16px; border-radius:12px; box-shadow:var(--shadow-1); }
+    .contact-items { display: flex; flex-direction: column; gap: 16px; }
+    .contact-item-box {
+        display: flex; align-items: center; gap: 14px; background: var(--chip-bg);
+        padding: 14px; border-radius: 10px; border: 1px solid var(--border-color);
+        transition: all .2s ease;
+    }
+    .contact-item-box:hover { transform: translateY(-4px); box-shadow: var(--shadow-1); border-color: var(--primary); }
+    .contact-item-box i { font-size: 1.4rem; color: var(--primary); width: 25px; text-align: center; }
+    .contact-item-box a { color: var(--text-main); text-decoration: none; font-weight: 600; }
+    
+    .input, .textarea{ width:100%; padding:10px; border-radius:8px; border:1px solid var(--border-color); font-size:0.95rem; background: var(--bg-plain); color: var(--text-main); transition: all 0.4s ease; }
+    .textarea{ min-height:120px; resize:vertical; }
+
+    /* footer */
+    footer.site-footer{ margin-top:28px; background:linear-gradient(90deg,var(--primary),var(--primary-dark)); color:#fff; padding:18px; border-radius:12px; }
+    .footer-inner{ display:flex; justify-content:space-between; align-items:center; gap:12px; max-width:var(--maxwidth); margin:0 auto; }
+
+    /* utilities */
+    .muted{ color:var(--muted); }
+    .small{ font-size:0.86rem; }
+    @media (max-width:980px){
+      .header-inner{ padding:10px }
+      .hero{ padding:20px }
+      .profile-card{ padding:14px }
+      .hero-left .title{ font-size:1.8rem }
+      .project-thumb{ height:140px }
+      .grid-3{ grid-template-columns:1fr }
+      .contact-grid{ grid-template-columns:1fr }
+      .contact-grid .contact-card{ order: 2 }
+    }
+
+    /* tooltip popup (for bubbles) */
+    #popup{ position:absolute; background:var(--card); color:var(--text-main); padding:10px 14px; border-radius:10px; box-shadow:0 6px 20px rgba(0,0,0,0.15); font-size:0.85em; line-height:1.4em; pointer-events:none; display:none; text-align:left; z-index:10000; max-width:280px; opacity:0; transform:scale(0.9); transition:transform 0.15s ease, opacity 0.15s ease, top 0.05s ease, left 0.05s ease; white-space:pre-wrap; }
+  </style>
+</head>
+<body>
+
+  <div class="bg-visual" aria-hidden="true"></div>
+
+  <header class="site-header" role="banner" aria-label="Main header">
+    <div class="header-inner">
+      <div class="brand" role="group" aria-label="Brand information">
+        <div class="meta">
+          <div class="name">Charan Reddy Nalleda</div>
+          <div class="role">Aspiring Software Engineer</div>
+        </div>
+      </div>
+
+      <nav class="main-nav" role="navigation" aria-label="Primary navigation">
+        <a href="#home">Home</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#availability">Availability</a>
+        <a href="#education">Education &amp; Training</a>
+        <a href="#activities">Interests &amp; Activities</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="cta-group" role="group" aria-label="Call to action">
+        <button id="theme-toggle" title="Toggle theme"><i class="fas fa-moon"></i></button>
+        <button class="btn" id="hireBtn" aria-haspopup="true" aria-expanded="false">Hire Me</button>
+        <a class="btn ghost" href="https://limewire.com/d/PDILU#g7KO6rsNG1" target="_blank" rel="noopener noreferrer">Resume</a>
+      </div>
+    </div>
+
+    <div id="hirePopup" class="hire-popup" aria-hidden="true">
+      <div class="popup-content">
+        <button class="option-btn" onclick="bookInterview()" type="button">Email Me</button>
+        <button class="option-btn" onclick="window.open('https://www.linkedin.com/in/nalledacharan/', '_blank', 'noopener')" type="button">Message On LinkedIn</button>
+        <button class="option-btn" onclick="copyNumber()" type="button">Copy Phone Number</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="main" role="main">
+
+    <section id="home" class="hero" aria-labelledby="hero-title">
+      <div class="hero-left">
+        <div class="eyebrow">Open to internships · Full-time roles · High-impact projects</div>
+        <h1 id="hero-title" class="title">Final-Year Computer Science Student | Aspiring Software Engineer</h1>
+        <div class="subtitle">Java · Spring Boot · DSA · SQL · Cloud Services · Problem Solving</div>
+        <p class="lead">
+          A final-year Computer Science student at VIT Chennai with experience in software development, algorithms, and system design. Proficient in Java, SQL, and Spring Boot, with hands-on projects in scalable and reliable systems. I am passionate about applying my skills to solve real-world problems and contribute effectively to engineering teams.
+        </p>
+
+        <div class="hero-actions" role="toolbar" aria-label="Hero actions">
+          <button class="btn" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">View Projects</button>
+          <button class="btn ghost" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contact</button>
+          <div class="role-typing" aria-hidden="true" id="roleTyping"></div>
+        </div>
+      </div>
+
+      <aside class="profile-card" aria-labelledby="profile-name">
+        <img id="profilePic" src="https://i.imgur.com/z9Go4e5.jpeg" class="pic" alt="Profile picture of Charan Reddy">
+        <h3 id="profile-name">Charan Reddy Nalleda</h3>
+        <p>Computer Science • Final Year • VIT Chennai</p>
+
+        <div class="meta-chips" aria-hidden="true">
+          <div class="chip">Driven by curiosity, guided by knowledge, committed to transforming ideas into impact.</div>
+        </div>
+      </aside>
+      
+      <div id="profileModal" class="profile-modal" style="display:none; position:fixed; z-index:10000; left:0; top:0; width:100%; height:100%; background:rgba(0,0,0,0.8); backdrop-filter:blur(5px); justify-content:center; align-items:center;">
+        <div style="position:relative; display:flex; align-items:center; justify-content:center; width:320px; height:320px; margin:auto;">
+          <button id="profileModalClose" style="position:absolute; top:12px; right:16px; background:none; border:none; font-size:28px; color:#fff; cursor:pointer;">✕</button>
+          <img id="profileModalImg" src="" alt="Profile large" style="width:300px; height:300px; border-radius:50%; object-fit:cover; box-shadow:0 30px 80px rgba(0,0,0,0.5);">
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section" aria-labelledby="about-title">
+      <div class="head"><h2 id="about-title">Professional Summary</h2><div class="sub">Concise and confident</div></div>
+      <p class="muted small" style="margin-top:8px; max-width:1100px;">
+        Final-year Computer Science student at VIT Chennai with a strong academic foundation in software engineering, algorithms, and system design. Skilled in Java, SQL, Spring Boot, Python, and cloud technologies (AWS, Oracle Cloud), with practical experience developing scalable backend systems, real-time applications, and data-driven solutions. Key projects include a Realtime Payment Simulation System and an Intelligent Credit Scoring Engine. Certifications in Cybersecurity and Generative AI further reinforce adaptability to emerging technologies.
+      </p>
+    </section>
+
+    <section id="skills" class="section" aria-labelledby="skills-title">
+      <div class="head">
+        <h2 id="skills-title">Key Skills</h2>
+        <div class="sub">Technical depth and soft skills to develop & lead</div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <div class="skill" data-value="93">
+            <div class="label"><span>Programming & Problem Solving</span><span></span></div>
+            <div class="bar-outer"><div class="bar-inner"></div></div>
+          </div>
+
+          <div class="skill" data-value="85">
+            <div class="label"><span>Backend Development</span><span></span></div>
+            <div class="bar-outer"><div class="bar-inner"></div></div>
+          </div>
+
+          <div class="skill" data-value="97">
+            <div class="label"><span>Data Structures & Algorithms</span><span></span></div>
+            <div class="bar-outer"><div class="bar-inner"></div></div>
+          </div>
+
+          <div class="skill" data-value="82">
+            <div class="label"><span>Cloud Platforms</span><span></span></div>
+            <div class="bar-outer"><div class="bar-inner"></div></div>
+          </div>
+
+          <div class="skill" data-value="76">
+            <div class="label"><span>System Design & Distributed Systems</span><span></span></div>
+            <div class="bar-outer"><div class="bar-inner"></div></div>
+          </div>
+        </div>
+
+        <div>
+          <div style="margin-bottom:8px"><strong style="color:var(--primary-dark);font-size:1.02rem">Core Competencies</strong></div>
+          <div class="soft-list">
+            <div class="chip">Problem Solving</div>
+            <div class="chip">Teamwork & Collaboration</div>
+            <div class="chip">Leadership</div>
+            <div class="chip">Adaptability</div>
+            <div class="chip">Communication</div>
+            <div class="chip">Time Management</div>
+            <div class="chip">Creativity & Innovation</div>
+          </div>
+
+          <div style="margin-top:12px">
+            <strong style="color:var(--primary-dark)">Certifications & Achievements</strong>
+            <ul class="certifications-list" style="margin-top:10px; color:var(--muted); padding-left:16px; list-style-type:none;">
+              <li>
+                <a class="btn ghost" href="https://brm-certview.oracle.com/ords/certview/ecertificate?ssn=OC6558355&trackId=OCI25GAIOCP&key=b103f51e0e59717c2a68d85573b294841060ef6e" target="_blank" rel="noopener noreferrer">Oracle GEN AI PROFESSIONAL | 2025</a>
+              </li>
+              <li>
+                <a class="btn ghost" href="https://www.credly.com/badges/1dde2943-f266-49fd-a1c8-d9aab5097699/print" target="_blank" rel="noopener noreferrer">CISCO PACKET TRACER | 2024</a>
+              </li>
+              <li>
+                <a class="btn ghost" href="https://www.credly.com/badges/416c05ee-9b1c-4634-9f5d-80a79f859c6a/print" target="_blank" rel="noopener noreferrer">CISCO CYBER-SECURITY | 2024</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tech-skills" class="section" aria-labelledby="tech-skills-title">
+      <div class="head"><h2 id="tech-skills-title">Technical Skills</h2><div class="sub">Tools & technologies</div></div>
+      <div class="skills-bubbles" aria-hidden="false">
+        <div class="bubble" data-desc="Used in backend projects, academic exercises, and problem solving.">JAVA</div>
+        <div class="bubble" data-desc="Practiced on LeetCode, Codeforces, and college challenges.">DSA</div>
+        <div class="bubble" data-desc="Developed APIs and backend services.">SPRING BOOT</div>
+        <div class="bubble" data-desc="Competitive programming and academic learning.">C/C++</div>
+        <div class="bubble" data-desc="Implemented using scikit-learn, TensorFlow, and PyTorch.">ML</div>
+        <div class="bubble" data-desc="For ML model deployment and automation.">ML Deployment</div>
+        <div class="bubble" data-desc="Hands-on with EC2, S3, CloudWatch, and other services.">AWS</div>
+        <div class="bubble" data-desc="Automated pipelines.">CI/CD</div>
+        <div class="bubble" data-desc="Unit & integration testing with frameworks like JUnit.">Testing</div>
+        <div class="bubble" data-desc="MySQL, PostgreSQL, DB design and queries.">MySQL</div>
+        <div class="bubble" data-desc="Message streaming with Kafka for ingestion pipelines.">Kafka</div>
+        <div class="bubble" data-desc="Frontend basics and DOM interactions.">HTML</div>
+        <div class="bubble" data-desc="Responsive styling and design.">CSS</div>
+        <div class="bubble" data-desc="Browser scripting and frontend logic.">JavaScript</div>
+        <div class="bubble" data-desc="Containerization for consistent environments.">Docker</div>
+        <div class="bubble" data-desc="Version control for all projects.">Git</div>
+        <div class="bubble" data-desc="Worked with LLMs and prompt engineering.">LLM</div>
+      </div>
+    </section>
+
+    <section id="projects" class="section" aria-labelledby="projects-title">
+      <div class="head">
+        <h2 id="projects-title">Projects</h2>
+        <div class="sub">Click on a project to view details / GitHub repos</div>
+      </div>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="java">Java</button>
+        <button class="filter-btn" data-filter="python">Python</button>
+        <button class="filter-btn" data-filter="dsa">DSA</button>
+        <button class="filter-btn" data-filter="ai">AI</button>
+      </div>
+
+      <div class="projects-grid" id="projectsGrid">
+        <article class="project-card card-project" data-tags="java backend high-scale">
+          <img class="project-thumb" src="https://i.imgur.com/Ezi2aIv.jpeg" alt="Realtime Payment Simulation screenshot">
+          <h3>Realtime Payment Simulation</h3>
+          <p class="muted small">Enterprise-grade UPI-like backend built with Java, Spring Boot, and MySQL. Focus on idempotency, transaction boundaries, and scaling to thousands of TPS.</p>
+          <div class="project-actions" style="display:flex; gap:8px;">
+            <button class="btn details-btn" onclick="openModal('p1')" type="button">Details</button>
+            <a class="btn" href="https://github.com/nalledareddy/RealtimePaymentSimulationSystem" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+          </div>
+        </article>
+
+        <article class="project-card card-project" data-tags="python cv retail">
+          <img class="project-thumb" src="https://i.imgur.com/qSVCMMG.jpeg" alt="Object Detection Billing screenshot">
+          <h3>Object Detection Billing</h3>
+          <p class="muted small">Retail billing system using YOLOv5 and Flask to replace barcode scanning with robust real-time object detection, integrated with billing API.</p>
+          <div class="project-actions" style="display:flex; gap:8px;">
+            <button class="btn details-btn" onclick="openModal('p2')" type="button">Details</button>
+            </div>
+        </article>
+
+        <article class="project-card card-project" data-tags="java ml kafka">
+          <img class="project-thumb" src="https://i.imgur.com/OqKn9rn.jpeg" alt="Intelligent Credit Scoring screenshot">
+          <h3>Intelligent Credit Scoring</h3>
+          <p class="muted small">ML-augmented credit scoring with Kafka ingestion and Java scoring service. Focused on explainability and drift monitoring.</p>
+          <div class="project-actions" style="display:flex; gap:8px;">
+            <button class="btn details-btn" onclick="openModal('p3')" type="button">Details</button>
+            <a class="btn" href="https://github.com/nalledareddy/IntelligentCreditScoringEngine/tree/main/IntelligentCreditScoringEngine/IntelligentCreditscoringEngine" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+          </div>
+        </article>
+
+        <article class="project-card card-project" data-tags="ai llm research">
+          <img class="project-thumb" src="https://i.imgur.com/g6DRhCo.jpeg" alt="NeuroSplit++ screenshot">
+          <h3>NeuroSplit++ Research Project</h3>
+          <p class="muted small">LLM Framework for Code Optimization & Multi-Agent AST-Aware Systems.</p>
+          <div class="project-actions" style="display:flex; gap:8px;">
+            <button class="btn details-btn" onclick="openModal('p4')" type="button">Details</button>
+            <a class="btn" href="https://limewire.com/d/xXULy#VRA1l6663y" target="_blank" rel="noopener noreferrer">Overview (PPT)</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true" role="dialog" aria-modal="true">
+      <div class="modal" role="document" aria-labelledby="modalTitle">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <h3 id="modalTitle">Project</h3>
+          <button class="close-btn" aria-label="Close" onclick="closeModal()">✕</button>
+        </div>
+
+        <div style="display:grid;gap:14px;margin-top:12px;grid-template-columns:1fr 320px">
+          <div>
+            <p id="modalDesc" style="color:var(--muted)"></p>
+            <div style="margin-top:12px;">
+              <strong>Key contributions</strong>
+              <ul id="modalContrib" style="margin-top:8px;padding-left:18px;color:var(--muted)"></ul>
+            </div>
+          </div>
+
+          <aside style="background:#faf9f8;padding:12px;border-radius:10px;">
+            <div style="font-weight:800">Tech Stack: <span id="modalTech" style="font-weight:700"></span></div>
+            <div style="margin-top:8px">Role: <strong id="modalRole"></strong></div>
+            <div style="margin-top:12px"><button id="modalRepoBtn" class="btn" style="display:none" type="button">Open Repo</button></div>
+          </aside>
+        </div>
+      </div>
+    </div>
+
+    <section id="availability" class="section" aria-labelledby="avail-title">
+      <div class="head"><h2 id="avail-title">Availability</h2><div class="sub">Weekly availability</div></div>
+      <div class="availability" id="availabilityGrid" aria-live="polite"></div>
+      <div class="booking-actions" style="margin-top:12px; display:flex; justify-content:center;">
+        <button class="btn" onclick="bookInterview()">Call for Interview (email)</button>
+      </div>
+    </section>
+
+    <section id="education" class="section" aria-labelledby="education-title">
+      <div class="head"><h2 id="education-title">Education &amp; Training</h2><div class="sub">Academic background & professional development</div></div>
+      <div class="grid-3" style="margin-top: 12px;">
+        <div class="education-card" data-desc="Institution: VIT Chennai&#10;Expected Graduation: 2025&#10;&#10;Relevant Coursework:&#10;• Data Structures & Algorithms&#10;• Operating Systems&#10;• Database Management Systems&#10;• System Design&#10;• Distributed Systems">
+          <h3>Bachelor of Technology</h3>
+          <p>Computer Science Engineering</p>
+        </div>
+        <div class="education-card" data-desc="• Oracle GEN AI Professional (2025)&#10;• Cisco Certified Support Technician Cybersecurity (2024)&#10;• Cisco Packet Tracer (2024)">
+          <h3>Certifications</h3>
+          <p>Cloud, AI & Cybersecurity</p>
+        </div>
+        <div class="education-card" data-desc="• Cloud Fundamentals (AWS Hands-on)&#10;• Machine Learning & Deployment&#10;• Competitive Programming Bootcamp">
+          <h3>Workshops & Courses</h3>
+          <p>Continuous Learning</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="activities" class="section" aria-labelledby="activities-title">
+      <div class="head"><h2 id="activities-title">Interests &amp; Activities</h2><div class="sub">Sports & creative pursuits</div></div>
+
+      <div class="projects-grid" id="activitiesGrid">
+        <article class="project-card">
+          <div class="activity-thumb">Work in Progress...</div>
+          <h3>Cricket</h3>
+          <p class="muted small">Played at college-level; strong team-player and strategic thinking developed through batting and fielding roles.</p>
+          <div style="margin-top:8px;">
+            <button class="btn ghost" onclick="openActivityModal('cricket')" type="button">Details</button>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="activity-thumb">Work in Progress...</div>
+          <h3>Badminton</h3>
+          <p class="muted small">Regular player; focuses on agility, reflexes, and stamina. Participated in inter-college tournaments.</p>
+          <div style="margin-top:8px;">
+            <button class="btn ghost" onclick="openActivityModal('badminton')" type="button">Details</button>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="activity-thumb">Work in Progress...</div>
+          <h3>Art & Design</h3>
+          <p class="muted small">Interest in visual design, aesthetics and sketching — used in UI mockups and creative side projects.</p>
+          <div style="margin-top:8px;">
+            <button class="btn ghost" onclick="openActivityModal('art')" type="button">Details</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="section" aria-labelledby="contact-title">
+      <div class="head"><h2 id="contact-title">Contact</h2><div class="sub">I respond quickly to serious opportunities and offers</div></div>
+
+      <div class="contact-grid" style="max-width:1000px;margin-top:8px;">
+        <div class="contact-card">
+          <div class="contact-items">
+            <div class="contact-item-box">
+              <i class="fas fa-envelope"></i>
+              <a href="mailto:nalledacharanreddy@gmail.com">nalledacharanreddy@gmail.com</a>
+            </div>
+            <div class="contact-item-box">
+              <i class="fas fa-phone"></i>
+              <a href="tel:+919014636733">+91 9014636733</a>
+            </div>
+            <div class="contact-item-box">
+              <i class="fab fa-linkedin"></i>
+              <a href="https://www.linkedin.com/in/nalledacharan/" target="_blank" rel="noopener noreferrer">linkedin.com/in/nalledacharan/</a>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-card" id="contactForm" onsubmit="handleContactForm(event)" aria-labelledby="contact-form-title">
+          <h3 id="contact-form-title" style="margin-top:0">Message Me</h3>
+          <div class="form-row" style="margin-bottom: 8px;"><label for="cf-name">Name</label><input id="cf-name" class="input" required></div>
+          <div class="form-row" style="margin-bottom: 8px;"><label for="cf-email">Email</label><input id="cf-email" class="input" type="email" required></div>
+          <div class="form-row" style="margin-bottom: 8px;"><label for="cf-message">Message</label><textarea id="cf-message" class="textarea" required></textarea></div>
+          <div style="display:flex;gap:8px;justify-content:flex-end">
+            <button type="reset" class="btn ghost">Reset</button>
+            <button type="submit" class="btn">Send Message</button>
+          </div>
+          <div id="contactFeedback" style="margin-top:10px;color:var(--muted)"></div>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-inner">
+      <div>© 2025 Charan Reddy. All rights reserved.</div>
+      <div style="display:flex;gap:12px;align-items:center">
+        <a href="https://github.com/nalledareddy" target="_blank" rel="noopener noreferrer" style="color:white">GitHub</a>
+        <a href="https://leetcode.com/u/NalledaCharan/" target="_blank" rel="noopener noreferrer" style="color:white">LeetCode</a>
+        <a href="https://www.linkedin.com/in/nalledacharan/" target="_blank" rel="noopener noreferrer" style="color:white">LinkedIn</a>
+        <a href="mailto:nalledacharanreddy@gmail.com" style="color:white">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="popup" aria-hidden="true"></div>
+
+  <div id="activityModal" class="activity-modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true">
+    <div style="position:relative; width:100%; max-width: 90vw; display: flex; justify-content: center;">
+      <div class="activity-modal-content" role="document">
+        <div class="activity-gallery-placeholder">
+          <i class="fas fa-camera-retro"></i>
+          <h4>Vlogs, Photos & Videos</h4>
+          <p class="muted small">Coming Soon: A gallery of my experiences!</p>
+        </div>
+        <div class="activity-details">
+          <h3 id="activityModalTitle">Activity Title</h3>
+          <p id="activityModalDesc">Activity description will appear here.</p>
+        </div>
+      </div>
+      <button id="activityModalClose" class="activity-modal-close" aria-label="Close" onclick="closeActivityModal()">✕</button>
+    </div>
+  </div>
+
+
+  <script>
+    /* -------------------------
+       Utilities (helpers)
+       ------------------------- */
+    function qs(sel, root=document){ return root.querySelector(sel); }
+    function qsa(sel, root=document){ return Array.from((root||document).querySelectorAll(sel)); }
+    function el(tag, attrs={}, children=[]){
+      const node = document.createElement(tag);
+      Object.entries(attrs||{}).forEach(([k,v])=>{
+        if(k==='class') node.className = v;
+        else if(k==='text') node.textContent = v;
+        else node.setAttribute(k,v);
+      });
+      (Array.isArray(children)?children:[children]).forEach(c=>{
+        if(c === null || c === undefined) return;
+        if(typeof c === 'string') node.appendChild(document.createTextNode(c));
+        else node.appendChild(c);
+      });
+      return node;
+    }
+
+    /* -------------------------
+       NEW: Theme Toggler Logic
+       ------------------------- */
+    const themeToggle = qs('#theme-toggle');
+    if(themeToggle){
+      const moonIcon = 'fa-moon';
+      const sunIcon = 'fa-sun';
+      const currentTheme = localStorage.getItem('theme');
+      if (currentTheme === 'dark') {
+        document.body.classList.add('dark-mode');
+        themeToggle.querySelector('i').classList.replace(moonIcon, sunIcon);
+      }
+      themeToggle.addEventListener('click', () => {
+        document.body.classList.toggle('dark-mode');
+        let theme = 'light';
+        const icon = themeToggle.querySelector('i');
+        if (document.body.classList.contains('dark-mode')) {
+          theme = 'dark';
+          icon.classList.replace(moonIcon, sunIcon);
+        } else {
+          icon.classList.replace(sunIcon, moonIcon);
+        }
+        localStorage.setItem('theme', theme);
+      });
+    }
+
+    /* -------------------------
+       Hire popup logic
+       ------------------------- */
+    const hireBtn = qs('#hireBtn');
+    const hirePopup = qs('#hirePopup');
+    if(hireBtn && hirePopup){
+      hireBtn.addEventListener('click', (e) => {
+        const rect = hireBtn.getBoundingClientRect();
+        hirePopup.style.top = `${rect.bottom + window.scrollY + 6}px`;
+        hirePopup.style.left = `${rect.left + window.scrollX}px`;
+        hirePopup.style.display = hirePopup.style.display === 'block' ? 'none' : 'block';
+        hirePopup.setAttribute('aria-hidden', hirePopup.style.display === 'block' ? 'false' : 'true');
+      });
+
+      document.addEventListener('click', (e) => {
+        if (hirePopup.style.display === 'block' && !hirePopup.contains(e.target) && e.target !== hireBtn) {
+          hirePopup.style.display = 'none';
+          hirePopup.setAttribute('aria-hidden','true');
+        }
+      });
+    }
+
+    /* -------------------------
+       Book interview (opens Gmail compose)
+       ------------------------- */
+    function bookInterview(){
+      const subject = encodeURIComponent("Interview Request");
+      const body = encodeURIComponent("Hi Charan,\n\nI would like to schedule an interview. Please share available slots.\n\nRegards,");
+      const url = `https://mail.google.com/mail/?view=cm&fs=1&to=nalledacharanreddy@gmail.com&su=${subject}&body=${body}`;
+      window.open(url, '_blank', 'noopener');
+    }
+
+    /* -------------------------
+       Copy number with fallback
+       ------------------------- */
+    function copyNumber(){
+      const number = '+919014636733';
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(number).then(()=> alert('Number copied to clipboard: ' + number)).catch(()=> fallbackCopy(number));
+      } else {
+        fallbackCopy(number);
+      }
+      function fallbackCopy(text){
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          alert('Number copied to clipboard: ' + text);
+        } catch(err){
+          prompt('Copy the number', text);
+        }
+        ta.remove();
+      }
+    }
+
+    /* -------------------------
+       Role typing (hero)
+       ------------------------- */
+    (function roleTyping(){
+      const target = qs('#roleTyping');
+      if(!target) return;
+      const items = [
+        'Aspiring Software Engineer',
+        'Java & Spring Boot Developer',
+        'Full-Stack Web Developer',
+        'Python & Machine Learning Enthusiast',
+        'Data Structures & Algorithms Problem Solver',
+        'Cloud Computing | AWS Learner',
+        'IoT & Embedded Systems Developer',
+        'AI & Smart Systems Innovator'
+      ];
+      let wi=0, ci=0, forward=true;
+      function step(){
+        const word = items[wi];
+        target.textContent = word.slice(0, ci);
+        if(forward){
+          ci++;
+          if(ci>word.length){ forward=false; setTimeout(step,1000); return; }
+        } else {
+          ci--;
+          if(ci===0){ forward=true; wi=(wi+1)%items.length; }
+        }
+        setTimeout(step, forward?60:28);
+      }
+      setTimeout(step, 300);
+    })();
+
+    /* -------------------------
+       Skill bars animation
+       ------------------------- */
+    function animateSkillBars(){
+      qsa('.skill').forEach((s, idx)=>{
+        const val = parseInt(s.getAttribute('data-value') || '0', 10);
+        const bar = s.querySelector('.bar-inner');
+        if(!bar) return;
+        setTimeout(()=> { bar.style.width = val + '%'; }, 150 + idx*120);
+      });
+    }
+
+    /* -------------------------
+       Reveal on scroll (simple)
+       ------------------------- */
+    function revealOnLoad(){
+      const items = qsa('.project-card, .skill, .profile-card, .section, .education-card');
+      items.forEach(it => { it.style.opacity = 0; it.style.transform = 'translateY(12px)'; it.style.transition = 'opacity .6s var(--ease), transform .6s var(--ease)'; });
+      function onScroll(){
+        const win = window.innerHeight;
+        items.forEach(it=>{
+          const rect = it.getBoundingClientRect();
+          if(rect.top <= win - 80){
+            it.style.opacity = 1;
+            it.style.transform = 'translateY(0)';
+          }
+        });
+      }
+      window.addEventListener('scroll', onScroll);
+      setTimeout(onScroll, 300);
+    }
+
+    /* -------------------------
+       Project filters (wired only to the filter bar buttons)
+       ------------------------- */
+    function setupFilters(){
+      const fb = qsa('.filter-bar .filter-btn');
+      fb.forEach(btn=>{
+        btn.addEventListener('click', ()=>{
+          const f = (btn.dataset.filter || '').toLowerCase();
+          fb.forEach(b=>b.classList.remove('active'));
+          btn.classList.add('active');
+          qsa('.card-project').forEach(card=>{
+            if(f === 'all' || f === '') card.style.display = 'block';
+            else {
+              const tags = (card.getAttribute('data-tags')||'').toLowerCase();
+              card.style.display = tags.includes(f) ? 'block' : 'none';
+            }
+          });
+        });
+      });
+    }
+
+    /* -------------------------
+       Project modal data & handlers
+       ------------------------- */
+    const projectData = {
+      p1: {
+        title: 'Realtime Payment Simulation',
+        desc: 'Designed and implemented a high-throughput, ACID-aware UPI-like backend. Focus: idempotent APIs, transaction isolation, optimized DB indexing and batching.',
+        contrib: ['Designed transaction model and DB schema', 'Implemented JWT-based auth and secure APIs', 'Load-tested to simulate 1000 concurrent trades per second'],
+        tech: 'Java, Spring Boot, MySQL, JWT',
+        role: 'Backend Developer',
+        repo: 'https://github.com/nalledareddy/RealtimePaymentSimulationSystem'
+      },
+      p2: {
+        title: 'Object Detection Billing',
+        desc: 'Built a retail billing system using YOLOv5 for object detection and Flask for the billing backend — end-to-end prototype integrating detection to invoice generation.',
+        contrib: ['Implemented YOLOv5 inference pipeline', 'Integrated detection with a Flask billing endpoint', 'Measured and reduced false positives in production-like tests'],
+        tech: 'Python, Flask, YOLOv5, OpenCV',
+        role: 'Computer Vision Engineer',
+        repo: null
+      },
+      p3: {
+        title: 'Intelligent Credit Scoring',
+        desc: 'An ML-augmented credit scoring pipeline with Kafka streaming for feature ingestion and a Java service for score computation.',
+        contrib: ['Designed streaming ingestion with Kafka', 'Integrated Python ML model with Java scorer', 'Built evaluation dashboards and drift monitoring'],
+        tech: 'Java, Kafka, Python, Scikit-Learn, SQL',
+        role: 'ML Engineer',
+        repo: 'https://github.com/nalledareddy/IntelligentCreditScoringEngine/tree/main/IntelligentCreditScoringEngine/IntelligentCreditscoringEngine'
+      },
+      p4: {
+        title: 'NeuroSplit++ Research Project',
+        desc: 'NeuroSplit++ (NeuroSplitX) is a research project focused on building an LLM-driven framework for code optimization using AST-aware multi-agent systems and distributed techniques.',
+        contrib: ['Designed AST-aware multi-agent framework for LLM-based optimization', 'Developed distributed techniques for handling large codebases', 'Explored scalability & performance monitoring'],
+        tech: 'Python, Java, Apache Kafka, Hugging Face, PostgreSQL, Docker, Kubernetes',
+        role: 'Research Lead',
+        repo: 'https://limewire.com/d/xXULy#VRA1l6663y'
+      }
+    };
+
+    function openModal(key){
+      const data = projectData[key];
+      if(!data) return;
+      qs('#modalTitle').textContent = data.title;
+      qs('#modalDesc').textContent = data.desc || '';
+      const ul = qs('#modalContrib'); ul.innerHTML = '';
+      (data.contrib || []).forEach(it => { const li = el('li', {}, it); ul.appendChild(li); });
+      qs('#modalTech').textContent = data.tech || '';
+      qs('#modalRole').textContent = data.role || '';
+      const repoBtn = qs('#modalRepoBtn');
+      if (data.repo){
+        repoBtn.style.display = 'inline-block';
+        repoBtn.onclick = ()=> {
+          const w = window.open(data.repo, '_blank');
+          try { if (w) w.opener = null; } catch(e){}
+        };
+      } else {
+        repoBtn.style.display = 'none';
+        repoBtn.onclick = null;
+      }
+      const mb = qs('#modalBackdrop'); mb.style.display = 'flex'; mb.setAttribute('aria-hidden','false');
+    }
+    function closeModal(){
+      const mb = qs('#modalBackdrop'); mb.style.display = 'none'; mb.setAttribute('aria-hidden','true');
+    }
+    qs('#modalBackdrop').addEventListener('click', (e)=>{ if(e.target === qs('#modalBackdrop')) closeModal(); });
+    document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeModal(); });
+
+    /* -------------------------
+       Activity modal logic
+       ------------------------- */
+    const activityData = {
+      cricket: {
+        title: 'Cricket',
+        desc: 'Having played cricket at the college level, I developed a strong sense of teamwork, strategy, and discipline. As a batsman, I learned to remain composed under pressure and make calculated decisions. This sport has been instrumental in shaping my ability to collaborate effectively within a team to achieve a common goal.'
+      },
+      badminton: {
+        title: 'Badminton',
+        desc: 'Badminton is a game of speed, agility, and precision. Playing regularly helps me stay physically active and mentally sharp. It has improved my reflexes and concentration, skills that are highly beneficial for a focused and efficient approach to software development and problem-solving.'
+      },
+      art: {
+        title: 'Art & Design',
+        desc: 'I have a keen interest in aesthetics and visual design. In my free time, I enjoy sketching and creating digital art. This hobby not only serves as a creative outlet but also aids in my professional life, particularly when designing UI mockups, creating presentations, or thinking about the user experience of an application.'
+      }
+    };
+
+    function openActivityModal(key) {
+      const data = activityData[key];
+      if (!data) return;
+      qs('#activityModalTitle').textContent = data.title;
+      qs('#activityModalDesc').textContent = data.desc;
+      const modal = qs('#activityModal');
+      modal.style.display = 'flex';
+      modal.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeActivityModal() {
+      const modal = qs('#activityModal');
+      modal.style.display = 'none';
+      modal.setAttribute('aria-hidden', 'true');
+    }
+    qs('#activityModal').addEventListener('click', (e)=>{ if(e.target === qs('#activityModal')) closeActivityModal(); });
+    document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeActivityModal(); });
+
+
+    /* -------------------------
+       Availability generation & highlight today
+       ------------------------- */
+    const availabilitySpec = [
+      { day: 'Monday', short:'Mon', hours: '09:00 AM — 07:00 PM', start:'09:00', end:'19:00' },
+      { day: 'Tuesday', short:'Tue', hours: '09:00 AM — 07:00 PM', start:'09:00', end:'19:00' },
+      { day: 'Wednesday', short:'Wed', hours: '09:00 AM — 07:00 PM', start:'09:00', end:'19:00' },
+      { day: 'Thursday', short:'Thu', hours: '09:00 AM — 07:00 PM', start:'09:00', end:'19:00' },
+      { day: 'Friday', short:'Fri', hours: '09:00 AM — 07:00 PM', start:'09:00', end:'19:00' },
+      { day: 'Saturday', short:'Sat', hours: '11:00 AM — 05:00 PM', start:'11:00', end:'17:00' },
+      { day: 'Sunday', short:'Sun', hours: '11:00 AM — 05:00 PM', start:'11:00', end:'17:00' }
+    ];
+
+    function renderAvailability(){
+      const container = qs('#availabilityGrid');
+      if(!container) return;
+      container.innerHTML = '';
+      availabilitySpec.forEach((s, idx)=>{
+        const card = el('div', {class:'slot-card', role:'article', 'aria-label': s.day}, [
+          el('div', {class:'day'}, s.day),
+          el('div', {class:'hours'}, s.hours)
+        ]);
+        container.appendChild(card);
+      });
+      highlightToday();
+    }
+    function highlightToday(){
+      const todayIdx = (new Date()).getDay(); // 0=Sun
+      const idx = (todayIdx + 6) % 7; // map Mon=0 ... Sun=6
+      const cards = qsa('.slot-card');
+      cards.forEach((c,i)=> c.classList.toggle('day-active', i===idx));
+    }
+
+    /* -------------------------
+       Contact form handler (mailto fallback)
+       ------------------------- */
+    function handleContactForm(e){
+      e.preventDefault();
+      const name = qs('#cf-name').value.trim();
+      const email = qs('#cf-email').value.trim();
+      const message = qs('#cf-message').value.trim();
+      const feedback = qs('#contactFeedback');
+      if(!name || !email || !message){ feedback.textContent = 'Please fill all fields.'; feedback.style.color='crimson'; return; }
+      const subject = encodeURIComponent('Opportunity / Interview — ' + name);
+      const body = encodeURIComponent('Name: '+name+'\nEmail: '+email+'\n\nMessage:\n'+message);
+      const mailto = `mailto:nalledacharanreddy@gmail.com?subject=${subject}&body=${body}`;
+      window.location.href = mailto;
+      feedback.style.color='green'; feedback.textContent = 'Opening your mail client to send the message...';
+    }
+
+    /* -------------------------
+       Tooltip for bubbles & education cards
+       ------------------------- */
+    document.addEventListener('DOMContentLoaded', function(){
+      const popup = qs('#popup');
+      if(!popup) return;
+      const hoverables = qsa('.bubble, .education-card');
+      hoverables.forEach(item => {
+        item.addEventListener('mousemove', (e) => {
+          popup.innerText = item.dataset.desc || '';
+          popup.style.display = 'block';
+          const mouseX = e.clientX;
+          const mouseY = e.clientY;
+          const popupRect = popup.getBoundingClientRect();
+          const offset = 15;
+          let top = mouseY + offset;
+          let left = mouseX - popupRect.width / 2;
+          const pageWidth = window.innerWidth;
+          const pageHeight = window.innerHeight;
+          if(left < 8) left = 8;
+          if(left + popupRect.width > pageWidth - 8) left = pageWidth - 8;
+          if(top + popupRect.height > pageHeight - 8) top = mouseY - popupRect.height - offset;
+          popup.style.top = `${top + window.scrollY}px`;
+          popup.style.left = `${left + window.scrollX}px`;
+          popup.style.opacity = 1;
+          popup.style.transform = 'scale(1)';
+        });
+        item.addEventListener('mouseleave', () => {
+          popup.style.opacity = 0;
+          popup.style.transform = 'scale(0.9)';
+          setTimeout(() => { popup.style.display = 'none'; }, 150);
+        });
+      });
+    });
+
+    /* -------------------------
+       Header hide on scroll
+       ------------------------- */
+    (function headerScrollBehavior(){
+      const headerEl = qs('header');
+      if(!headerEl) return;
+      let scrollTimer = null;
+      window.addEventListener('scroll', () => {
+        headerEl.style.top = `-${headerEl.offsetHeight}px`;
+        clearTimeout(scrollTimer);
+        scrollTimer = setTimeout(()=>{ headerEl.style.top = '0'; }, 260);
+      }, {passive:true});
+    })();
+
+    /* -------------------------
+       Initialization on DOMContentLoaded
+       ------------------------- */
+    document.addEventListener('DOMContentLoaded', ()=>{
+      renderAvailability();
+      animateSkillBars();
+      revealOnLoad();
+      setupFilters();
+
+      const firstFilter = qs('.filter-bar .filter-btn[data-filter="all"]') || qs('.filter-bar .filter-btn');
+      if(firstFilter){
+        qsa('.filter-bar .filter-btn').forEach(b=>b.classList.remove('active'));
+        firstFilter.classList.add('active');
+      }
+
+      qsa('.details-btn').forEach(b => { b.tabIndex = 0; b.addEventListener('keydown', e => { if(e.key==='Enter') b.click(); }); });
+
+    });
+    
+    /* -------------------------
+       Profile image modal logic
+       ------------------------- */
+    const profilePic = qs('#profilePic');
+    const profileModal = qs('#profileModal');
+    const profileModalImg = qs('#profileModalImg');
+    const profileModalClose = qs('#profileModalClose');
+
+    if(profilePic && profileModal && profileModalImg && profileModalClose){
+      profilePic.addEventListener('click', ()=>{
+        profileModalImg.src = profilePic.src || '';
+        profileModal.style.display = 'flex';
+      });
+      profileModalClose.addEventListener('click', ()=> profileModal.style.display = 'none');
+      profileModal.addEventListener('click', (e)=> { if(e.target === profileModal) profileModal.style.display = 'none'; });
+    }
+  </script>
+
+</body>
+</html>
